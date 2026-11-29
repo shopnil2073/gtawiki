@@ -96,7 +96,7 @@ export default function PrivacyPage() {
       <ul>
         <li><strong>Hosting and delivery:</strong> Vercel Inc. hosts the site and processes request data such as IP address.</li>
         <li><strong>Images:</strong> some images are delivered by Cloudinary, which may receive your IP address and browser details when an image loads.</li>
-        <li><strong>Analytics:</strong> if we enable an analytics service, it will collect usage statistics such as pages viewed, and we will keep this policy up to date.</li>
+        <li><strong>Analytics:</strong> we use Google Analytics 4 to count visits and see which guides are useful. It sets cookies (such as _ga) and collects pages viewed, approximate location, device and browser details. IP addresses are not logged or stored in Google Analytics 4. You can opt out with the <a href="https://tools.google.com/dlpage/gaoptout">Google Analytics opt-out browser add-on</a>. Analytics stays off for visitors in the EEA, UK and Switzerland unless they consent.</li>
         <li><strong>Email:</strong> messages you send us are handled through our email provider.</li>
       </ul>
       <p>These providers process data on our behalf or under their own privacy policies.</p>

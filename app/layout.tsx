@@ -3,6 +3,7 @@ import { Inter, Space_Grotesk, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import AppShell from "@/components/shell/AppShell";
 import AdSenseScript from "@/components/shell/AdSenseScript";
+import Analytics from "@/components/shell/Analytics";
 import { siteConfig, getCategory, postPath } from "@/lib/site";
 import { searchIndex, type SearchItem } from "@/lib/search-index";
 import { getAllPosts } from "@/lib/posts";
@@ -38,6 +39,11 @@ export const metadata: Metadata = {
     title: defaultTitle,
     description: siteConfig.description,
     images: [siteConfig.assets.ogDefault],
+  },
+  // Search Console / Bing "HTML tag" verification (only emitted when the env var is set)
+  verification: {
+    google: process.env.NEXT_PUBLIC_GSC_VERIFICATION || undefined,
+    other: process.env.NEXT_PUBLIC_BING_VERIFICATION ? { "msvalidate.01": process.env.NEXT_PUBLIC_BING_VERIFICATION } : undefined,
   },
   robots: {
     index: true,
@@ -89,6 +95,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body className="font-sans antialiased">
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(siteJsonLd) }} />
         <AdSenseScript />
+        <Analytics />
         <AppShell searchItems={searchItems}>{children}</AppShell>
       </body>
     </html>

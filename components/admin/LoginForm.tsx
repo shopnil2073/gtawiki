@@ -25,6 +25,12 @@ export default function LoginForm({ configured }: { configured: boolean }) {
         setError(j.error ?? "Login failed.");
         return;
       }
+      // Keep this browser out of Google Analytics, so your own visits never show up as "live visitors".
+      try {
+        window.localStorage.setItem("gw_notrack", "1");
+      } catch {
+        /* storage blocked: ignore */
+      }
       router.replace("/admin");
       router.refresh();
     } catch {

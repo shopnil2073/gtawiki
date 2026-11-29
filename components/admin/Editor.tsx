@@ -35,6 +35,7 @@ import {
 import type { PostFields } from "@/lib/frontmatter";
 import type { MediaItem } from "@/lib/posts";
 import { slugProblem, slugify } from "@/lib/text";
+import { postPath, siteConfig } from "@/lib/site";
 import { analyze } from "@/lib/seo-analysis";
 import { previewHtml, visualRisks } from "@/lib/editor-convert";
 import VisualEditor, { type VisualHandle } from "./VisualEditor";
@@ -57,7 +58,7 @@ type Props = {
 };
 
 type Mode = "visual" | "mdx";
-type Notice = { type: "ok" | "error"; text: string } | null;
+type Notice = { type: "ok" | "error"; text: string; url?: string } | null;
 type ModalState = { kind: ModalKind; initialRaw?: string; initialImage?: MediaItem; apply?: (mdx: string) => void } | null;
 type ColorKind = "text" | "bg";
 
@@ -462,6 +463,8 @@ export default function Editor({ isNew, initialSlug, initialFields, initialBody,
           : live
             ? "Published! Committed to GitHub, so Vercel is rebuilding. The post is live in about 45 seconds."
             : "Published to content/guides on disk. It is visible on your local site now.",
+        // After a real publish: give the live URL + one-click path to Google Search Console
+        url: !draft && live ? `${siteConfig.url}${postPath(slug)}` : undefined,
       });
     } catch (e) {
       setNotice({ type: "error", text: e instanceof Error ? e.message : "Save failed" });
@@ -544,6 +547,29 @@ export default function Editor({ isNew, initialSlug, initialFields, initialBody,
         {notice && (
           <p className={`border-t px-4 py-2.5 text-sm ${notice.type === "ok" ? "border-neon-cyan bg-neon-cyan/10 text-paper" : "border-neon-pink bg-neon-pink/10 text-paper"}`}>
             {notice.text}
+            {notice.url && (
+              <span className="mt-2 flex flex-wrap items-center gap-2">
+                <a href={notice.url} target="_blank" rel="noopener noreferrer" className="mono-label border border-line px-3 py-2 text-paper hover:border-sunset hover:text-sunset">
+                  Open live post
+                </a>
+                <button
+                  type="button"
+                  onClick={() => navigator.clipboard?.writeText(notice.url ?? "")}
+                  className="mono-label border border-line px-3 py-2 text-paper hover:border-sunset hover:text-sunset"
+                >
+                  Copy URL
+                </button>
+                <a
+                  href="https://search.google.com/search-console?resource_id=sc-domain%3Agtawiki.xyz"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mono-label bg-sunset px-3 py-2 text-base hover:brightness-110"
+                >
+                  Search Console
+                </a>
+                <span className="text-xs text-mute">In ~1 minute: paste the URL in Search Console&apos;s top box, then click Request indexing.</span>
+              </span>
+            )}
           </p>
         )}
       </div>
