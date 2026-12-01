@@ -4,6 +4,7 @@ import "./globals.css";
 import AppShell from "@/components/shell/AppShell";
 import AdSenseScript from "@/components/shell/AdSenseScript";
 import Analytics from "@/components/shell/Analytics";
+import GoogleReaderRevenue from "@/components/GoogleReaderRevenue";
 import { siteConfig, getCategory, postPath } from "@/lib/site";
 import { searchIndex, type SearchItem } from "@/lib/search-index";
 import { getAllPosts } from "@/lib/posts";
@@ -96,6 +97,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(siteJsonLd) }} />
         <AdSenseScript />
         <Analytics />
+        <GoogleReaderRevenue />
         <AppShell searchItems={searchItems}>{children}</AppShell>
       </body>
     </html>
