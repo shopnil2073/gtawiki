@@ -27,6 +27,11 @@ export const metadata: Metadata = {
     shortcut: siteConfig.assets.favicon,
     apple: siteConfig.assets.appleTouchIcon,
   },
+  alternates: {
+    types: {
+      "application/rss+xml": `${siteConfig.url}/rss.xml`,
+    },
+  },
   openGraph: {
     type: "website",
     siteName: siteConfig.name,
